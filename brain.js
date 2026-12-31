@@ -64,8 +64,8 @@ const SOFTBLESS_BRAIN = {
     },
     {
       id: 'comida',
-      keywords: ['fome', 'almoco', 'almocar', 'jantar', 'comendo', 'lanche', 'pizza'],
-      reply: '🍽️ Nada melhor do que recarregar as energias com uma boa refeição! Aproveite bem e volte com tudo!'
+      keywords: ['fome', 'almoco', 'almocar', 'almocei', 'jantar', 'jantei', 'comendo', 'comi', 'lanche', 'pizza'],
+      reply: '🍽️ Nada melhor do que recarregar as energias com uma boa refeição! Aproveite bem o seu jantar e volte com tudo!'
     },
     {
       id: 'clima',

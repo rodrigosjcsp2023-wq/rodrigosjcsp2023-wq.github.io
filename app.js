@@ -65,6 +65,7 @@ function normalize(str) {
 // Calcula similaridade mesmo com erros de digitação (ex: "horsa" -> "horas")
 function isFuzzyMatch(word, keyword) {
   if (word === keyword) return true;
+  if (word[0] !== keyword[0]) return false;
   if (Math.abs(word.length - keyword.length) > 2 || word.length < 4 || keyword.length < 4) return false;
 
   const matrix = Array.from({ length: word.length + 1 }, (_, i) => [i]);
@@ -78,6 +79,9 @@ function isFuzzyMatch(word, keyword) {
         matrix[i][j - 1] + 1,
         matrix[i - 1][j - 1] + cost
       );
+      if (i > 1 && j > 1 && word[i - 1] === keyword[j - 2] && word[i - 2] === keyword[j - 1]) {
+        matrix[i][j] = Math.min(matrix[i][j], matrix[i - 2][j - 2] + 1);
+      }
     }
   }
 
@@ -85,48 +89,61 @@ function isFuzzyMatch(word, keyword) {
   return matrix[word.length][keyword.length] <= maxEdits;
 }
 
+
 function findBestResponse(rawQuery) {
   const clean = normalize(rawQuery);
   const words = clean.split(/\s+/).filter(Boolean);
 
-  // 1º Checa respostas dinâmicas (Hora, Data) com tolerância a erros
-  for (const handler of SOFTBLESS_BRAIN.dynamicHandlers) {
-    const matched = handler.keywords.some(k =>
-      clean.includes(k) || words.some(w => isFuzzyMatch(w, k))
-    );
-    if (matched) return handler.action();
-  }
-
-  // 2º Calcula pontuação para todas as intenções (exatas + aproximadas)
-  let bestIntent = null;
+  let bestReply = null;
   let highestScore = 0;
 
+  // 1º Avalia respostas dinâmicas (Hora e Data) dentro da pontuação
+  const isAskingDate = ['dia', 'data', 'mes', 'ano', 'semana'].some(k =>
+    words.includes(k) || words.some(w => isFuzzyMatch(w, k))
+  ) || (words.includes('hoje') && ['que', 'qual', 'qual e', 'me diz', 'fala'].some(q => clean.includes(q)));
+
+  if (isAskingDate) {
+    const hoje = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    bestReply = `Hoje é <strong>${hoje}</strong>. Um dia excelente para conquistar novos resultados!`;
+    highestScore = 4;
+  }
+
+  const isAskingTime = ['hora', 'horas', 'horario', 'relogio'].some(k =>
+    words.includes(k) || words.some(w => isFuzzyMatch(w, k))
+  );
+
+  if (isAskingTime) {
+    const agora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    bestReply = `Agora são exatamente <strong>${agora}</strong> (horário de Brasília). O tempo voa quando estamos construindo grandes ideias!`;
+    highestScore = 5;
+  }
+
+  // 2º Avalia todas as intenções do brain.js
   for (const intent of SOFTBLESS_BRAIN.intents) {
     let score = 0;
     for (const kw of intent.keywords) {
       if (kw.includes(' ') && clean.includes(kw)) {
-        score += 4; // Frase exata
+        score += 4;
       } else if (words.includes(kw)) {
-        score += 3; // Palavra exata
+        score += 3;
       } else if (words.some(w => isFuzzyMatch(w, kw))) {
-        score += 2; // Palavra parecida com erro de digitação (ex: "horsa", "sitema")
+        score += 2;
       } else if (kw.length > 3 && clean.includes(kw)) {
-        score += 1; // Correspondência parcial
+        score += 1;
       }
     }
     if (score > highestScore) {
       highestScore = score;
-      bestIntent = intent;
+      bestReply = intent.reply;
     }
   }
 
-  if (bestIntent && highestScore > 0) {
-    return bestIntent.reply;
+  if (bestReply && highestScore > 0) {
+    return bestReply;
   }
 
   return `Adorei sua mensagem! 😊 Ainda estou aprendendo sobre todos os assuntos do universo, mas em tecnologia e inovação posso te ajudar muito! Digite <strong>"serviços"</strong> para ver o que criamos ou clique em <strong>"WhatsApp ↗"</strong> para conversar com nossa equipe.`;
 }
-
 
 function addBotHtmlReply(htmlContent) {
   const bubble = document.createElement('div');
