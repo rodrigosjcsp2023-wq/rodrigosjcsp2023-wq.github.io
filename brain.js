@@ -55,6 +55,22 @@ const SOFTBLESS_BRAIN = {
       keywords: ['estou feliz', 'muito feliz', 'alegre', 'animado', 'animada', 'estou otimo', 'maravilha', 'consegui', 'venci', 'sucesso'],
       reply: '🎉 Que notícia maravilhosa! Energia boa contagia até os meus servidores aqui no datacenter. Continue celebrando cada conquista!'
     },
+	{
+      id: 'atendimento_humano',
+      keywords: [
+        'conversar com especialista', 'falar com especialista', 'especialista',
+        'conversar com gerente', 'falar com gerente', 'gerente',
+        'conversar com coordenador', 'falar com coordenador', 'coordenador',
+        'conversar com alguem', 'falar com alguem', 'falar com uma pessoa',
+        'atendente', 'humano', 'consultor', 'diretor', 'comercial', 'vendedor',
+        'suporte humano', 'falar com a equipe', 'conversar com a equipe'
+      ],
+      reply: `🤝 <strong>Com certeza!</strong> Nossa equipe de especialistas, coordenadores e liderança técnica está pronta para atender você diretamente.<br><br>
+        Clique no botão abaixo para iniciar a conversa agora mesmo pelo WhatsApp:<br><br>
+        <button type="button" onclick="window.open('https://wa.me' + '5512982737205' + '?text=' + encodeURIComponent('Olá! Estava no site da SoftBless e gostaria de conversar com um especialista.'), '_blank', 'noopener,noreferrer')" style="background:#10b981;color:#041014;font-weight:800;border:none;padding:9px 16px;border-radius:8px;cursor:pointer;">
+          💬 Falar com Especialista no WhatsApp ↗
+        </button>`
+    },
     {
       id: 'piada',
       keywords: ['piada', 'engracado', 'rir', 'humor', 'conta uma', 'divertido'],
@@ -70,6 +86,16 @@ const SOFTBLESS_BRAIN = {
       keywords: ['obrigado', 'obrigada', 'valeu', 'agradeco', 'gratidao', 'thanks'],
       reply: '🙌 Eu que agradeço pela conversa! Sempre que precisar de apoio técnico ou de uma palavra positiva, estarei por aqui. Sucesso total!'
     },
+    {
+      id: 'triste',
+      keywords: [
+        'nao estou bem', 'eu nao estou bem', 'nao estou muito bem', 'nao estou legal',
+        'nao me sinto bem', 'triste', 'desanimado', 'desanimada', 'mal',
+        'chateado', 'chateada', 'chorando', 'deprimido', 'pra baixo'
+      ],
+      reply: '💛 Poxa, sinto muito que você não esteja se sentindo bem agora. Lembre-se de que dias nublados passam e você é muito mais forte do que imagina! Respire fundo, dê um passo de cada vez e conte comigo para conversar ou distrair a mente.'
+    },
+	
     {
       id: 'quem_sou_eu',
       keywords: [
