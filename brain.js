@@ -148,8 +148,13 @@ const SOFTBLESS_BRAIN = {
     },
     {
       id: 'empresa_sobre',
-      keywords: ['sobre', 'empresa', 'historia', 'fundacao', 'rodrigo', 'arruda', 'ceo', '2005'],
-      reply: '🏢 <strong>Sobre a SoftBless:</strong><br>Fundada em <strong>2005</strong> em São José dos Campos/SP por <strong>Rodrigo de Arruda</strong> (CEO e Arquiteto de Software).'
+      keywords: ['sobre', 'empresa', 'historia', 'fundacao', 'quem e o rodrigo', 'quem e rodrigo', 'rodrigo de arruda', 'ceo', '2005', 'fundador'],
+      reply: '🏢 <strong>Sobre a SoftBless &amp; Rodrigo de Arruda:</strong><br>Fundada em <strong>2005</strong> em São José dos Campos/SP por <strong>Rodrigo de Arruda</strong> (CEO, Arquiteto e Engenheiro de Software), a SoftBless nasceu para unir tecnologia de ponta, segurança de dados e proximidade real com cada cliente.'
+    },
+    {
+      id: 'rodrigo_pessoal',
+      keywords: ['rodrigo e gente boa', 'gente boa', 'rodrigo e legal', 'como e o rodrigo', 'rodrigo e bom', 'confiavel'],
+      reply: '😄 Pode apostar que sim! Além de ser um Arquiteto e Engenheiro de Software super apaixonado por tecnologia desde 2005, o <strong>Rodrigo</strong> é parceiro, acessível e adora trocar ideias para ajudar empresas a crescerem.<br><br>Inclusive, se quiser bater um papo direto com ele, é só clicar em <strong>"WhatsApp ↗"</strong> aqui no topo!'
     },
     {
       id: 'contato',
