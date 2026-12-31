@@ -1,3 +1,16 @@
+/*!
+ * ============================================================================
+ * PROPRIEDADE INTELECTUAL - SOFTBLESS TECNOLOGIA
+ * Copyright (c) 2026 SoftBless Tecnologia. Todos os direitos reservados.
+ *
+ * AVISO LEGAL: Este código-fonte é de propriedade exclusiva da SoftBless
+ * Tecnologia (Lei nº 9.609/98 e Lei nº 9.610/98). É estritamente proibida
+ * a cópia, reprodução, extração, modificação ou uso não autorizado, sob pena
+ * de responsabilização judicial nas esferas cível e criminal.
+ * ============================================================================
+ */
+
+
 // 1. Fundo de Rede Neural Interativo
 const canvas = document.getElementById('neural-bg');
 const ctx = canvas.getContext('2d');
@@ -244,3 +257,112 @@ function filterTech(category, btnElement) {
   });
 }
 
+// Motor do Terminal Técnico do Servidor
+const topTerminal = document.getElementById('top-terminal');
+const termForm = document.getElementById('term-form');
+const termInput = document.getElementById('term-input');
+const termOutput = document.getElementById('term-output');
+const bootTime = Date.now();
+
+function printTermLine(html, cls = '') {
+  const div = document.createElement('div');
+  div.className = `t-line ${cls}`.trim();
+  div.innerHTML = html;
+  termOutput.appendChild(div);
+  termOutput.scrollTop = termOutput.scrollHeight;
+}
+
+const SERVER_COMMANDS = {
+  help: () => `Comandos do Servidor:<br>
+    • <span class="cmd">date</span> — Data e fuso horário<br>
+    • <span class="cmd">time</span> — Hora atual e Unix timestamp<br>
+    • <span class="cmd">ls</span> / <span class="cmd">ls -la</span> — Arquivos do diretório<br>
+    • <span class="cmd">ping</span> — Latência real com o servidor<br>
+    • <span class="cmd">uptime</span> — Tempo de atividade da sessão<br>
+    • <span class="cmd">uname</span> — Informações do sistema/host<br>
+    • <span class="cmd">netstat</span> — Status de rede e protocolo<br>
+    • <span class="cmd">whoami</span> — Sessão atual<br>
+    • <span class="cmd">clear</span> — Limpar terminal`,
+
+  date: () => {
+    const now = new Date();
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return `📅 ${now.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' })} (${tz})`;
+  },
+
+  time: () => {
+    const now = new Date();
+    return `🕒 ${now.toLocaleTimeString('pt-BR')} | UNIX: ${Math.floor(now.getTime() / 1000)}`;
+  },
+
+  ls: () => `🔒 <span style="color:#f87171;">Este comando precisa de um perfil adm para ser executado.</span>`,
+
+  'ls -la': () => `🔒 <span style="color:#f87171;">Este comando precisa de um perfil adm para ser executado.</span>`,
+
+
+  uptime: () => {
+    const sec = Math.floor((Date.now() - bootTime) / 1000);
+    const min = Math.floor(sec / 60);
+    return `⏱️ Session uptime: ${min}m ${sec % 60}s | Datacenter SLA: 99.99%`;
+  },
+
+  uname: () => {
+    const cores = navigator.hardwareConcurrency || 'N/A';
+    const plat = navigator.platform || 'Linux x86_64';
+    return `Host: ${window.location.hostname || 'softbless.com.br'} | Arch: ${plat} | vCPUs: ${cores} | Lang: ${navigator.language}`;
+  },
+
+  netstat: () => {
+    const proto = window.location.protocol.replace(':', '').toUpperCase();
+    const conn = navigator.connection ? `${navigator.connection.effectiveType.toUpperCase()} (~${navigator.connection.downlink}Mbps)` : 'High-Speed Fiber';
+    return `Proto: ${proto} (TLS Secure) | Link: ${conn} | Status: ${navigator.onLine ? 'ESTABLISHED' : 'OFFLINE'}`;
+  },
+
+  whoami: () => `${typeof userName !== 'undefined' && userName ? userName.toLowerCase() : 'guest'}@softbless-cloud (Datacenter BR - 19°C)`
+};
+
+// Aliases em português
+SERVER_COMMANDS.data = SERVER_COMMANDS.date;
+SERVER_COMMANDS.hora = SERVER_COMMANDS.time;
+SERVER_COMMANDS.horas = SERVER_COMMANDS.time;
+SERVER_COMMANDS.sysinfo = SERVER_COMMANDS.uname;
+
+if (topTerminal && termInput) {
+  topTerminal.addEventListener('mouseenter', () => setTimeout(() => termInput.focus(), 120));
+}
+
+if (termForm) {
+  termForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const raw = termInput.value.trim();
+    if (!raw) return;
+    const cmd = raw.toLowerCase();
+    termInput.value = '';
+
+    if (cmd === 'clear' || cmd === 'cls') {
+      termOutput.innerHTML = '';
+      return;
+    }
+
+    printTermLine(`root@sb:~$ ${raw}`, 'usr');
+
+    // Comando ping mede latência real ao servidor
+    if (cmd === 'ping') {
+      const t0 = performance.now();
+      try {
+        await fetch(window.location.href, { method: 'HEAD', cache: 'no-store' });
+        const ms = Math.max(1, Math.round(performance.now() - t0));
+        printTermLine(`PONG de ${window.location.hostname || 'softbless.com.br'}: tempo=${ms}ms TTL=64`);
+      } catch {
+        printTermLine(`PONG local: tempo=${Math.max(1, Math.round(performance.now() - t0))}ms`);
+      }
+      return;
+    }
+
+    if (SERVER_COMMANDS[cmd]) {
+      printTermLine(SERVER_COMMANDS[cmd]());
+    } else {
+      printTermLine(`bash: ${raw}: comando não encontrado. Digite <span class="cmd">help</span>.`);
+    }
+  });
+}

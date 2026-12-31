@@ -1,3 +1,16 @@
+/*!
+ * ============================================================================
+ * PROPRIEDADE INTELECTUAL - SOFTBLESS TECNOLOGIA
+ * Copyright (c) 2026 SoftBless Tecnologia. Todos os direitos reservados.
+ *
+ * AVISO LEGAL: Este código-fonte é de propriedade exclusiva da SoftBless
+ * Tecnologia (Lei nº 9.609/98 e Lei nº 9.610/98). É estritamente proibida
+ * a cópia, reprodução, extração, modificação ou uso não autorizado, sob pena
+ * de responsabilização judicial nas esferas cível e criminal.
+ * ============================================================================
+ */
+
+
 const SOFTBLESS_BRAIN = {
   dynamicHandlers: [
     {
