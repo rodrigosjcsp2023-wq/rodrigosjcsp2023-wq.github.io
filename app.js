@@ -237,7 +237,7 @@ form.addEventListener('submit', (e) => {
 
 function sendToWhatsApp() {
   const phone = '5512982737205';
-  const intro = userName ? `Olá Rodrigo! Meu nome é ${userName}, estava` : 'Olá Rodrigo! Estava';
+  const intro = userName ? `Olá! Meu nome é ${userName}, estava` : 'Olá Rodrigo! Estava';
   const msg = encodeURIComponent(`${intro} no site da SoftBless conversando com o Copilot sobre: ${lastTopic}`);
   window.open('https://wa.me/' + phone + '?text=' + msg, '_blank');
 }
