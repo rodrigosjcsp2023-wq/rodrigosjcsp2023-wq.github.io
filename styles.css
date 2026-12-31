@@ -1,3 +1,20 @@
+/*!
+================================================================================
+PROPRIEDADE INTELECTUAL E DIREITOS AUTORAIS - SOFTBLESS TECNOLOGIA
+Copyright (c) 2026 SoftBless Tecnologia. Todos os direitos reservados.
+São José dos Campos - SP, Brasil | https://softbless.com.br
+
+AVISO LEGAL: Este código-fonte, layout, estrutura, scripts e identidade visual
+são de propriedade exclusiva da SoftBless Tecnologia, protegidos pela Lei de
+Direitos Autorais (Lei nº 9.610/98) e pela Lei do Software (Lei nº 9.609/98).
+
+É expressamente proibida a cópia, reprodução, distribuição, engenharia reversa,
+modificação ou utilização total ou parcial deste código sem autorização prévia
+e por escrito da titular. A violação sujeitará o infrator às penalidades civis
+e criminais cabíveis na legislação brasileira.
+================================================================================
+*/
+
 :root{--bg:#060a0f;--panel:rgba(13,21,32,.86);--border:rgba(16,185,129,.24);--emerald:#10b981;--blue:#3b82f6;--text:#f1f5f9;--muted:#94a3b8}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
