@@ -1,36 +1,96 @@
-// Base de Conhecimento da SoftBless AI
 const SOFTBLESS_BRAIN = {
-  // Funções dinâmicas (hora, data, etc.)
   dynamicHandlers: [
     {
       keywords: ['hora', 'horas', 'horario', 'relogio'],
       action: () => {
         const agora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-        return `Agora são exatamente <strong>${agora}</strong> (horário de Brasília). Estou online 24x7 para ajudar você!`;
+        return `Agora são exatamente <strong>${agora}</strong> (horário de Brasília). O tempo voa quando estamos construindo grandes ideias! Como posso ajudar você hoje?`;
       }
     },
     {
       keywords: ['dia', 'data', 'hoje', 'mes', 'ano', 'semana'],
       action: () => {
-        const hoje = new Date().toLocaleDateString('pt-BR', {
-          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-        });
-        return `Hoje é <strong>${hoje}</strong>. Um excelente dia para tirar seu projeto de TI do papel!`;
+        const hoje = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        return `Hoje é <strong>${hoje}</strong>. Um dia excelente para conquistar novos resultados!`;
       }
     }
   ],
 
-  // Intenções com pontuação por palavras-chave
   intents: [
+    {
+      id: 'cafe',
+      keywords: ['cafe', 'cafezinho', 'tomei cafe', 'tomando cafe', 'expresso', 'cappuccino'],
+      reply: '☕ Nada como um bom café para ativar os neurônios e dar aquele gás no dia! Dizem que programadores e IAs transformam café em código de alta performance. Aproveite esse momento!'
+    },
+    {
+      id: 'triste',
+      keywords: ['triste', 'desanimado', 'desanimada', 'mal', 'chateado', 'chateada', 'chorando', 'deprimido', 'pra baixo'],
+      reply: '💛 Poxa, sinto muito que você esteja se sentindo assim agora. Dias nublados passam e você é muito mais forte do que imagina! Respire fundo, dê um passo de cada vez e conte comigo para conversar ou distrair a mente.'
+    },
+    {
+      id: 'indeciso',
+      keywords: ['nao sei o que fazer', 'perdido', 'perdida', 'sem rumo', 'duvida', 'indeciso', 'indecisa', 'o que faco', 'me ajuda'],
+      reply: '🌟 Fica tranquilo(a), todo grande projeto começa com uma dúvida! Quando não souber por onde começar, divida o desafio em pequenos passos. Se for sobre tecnologia ou negócios, me conte seu objetivo que eu te ajudo!'
+    },
+    {
+      id: 'cansado',
+      keywords: ['cansado', 'cansada', 'exausto', 'exausta', 'sono', 'trabalhando muito', 'estressado', 'estressada'],
+      reply: '🌿 Você tem se dedicado bastante! Faça uma pausa de 5 minutos, beba um copo d’água e alongue os ombros. Cuidar da sua energia é o melhor investimento!'
+    },
+    {
+      id: 'feliz',
+      keywords: ['feliz', 'alegre', 'animado', 'animada', 'otimo', 'maravilha', 'consegui', 'venci', 'sucesso'],
+      reply: '🎉 Que notícia maravilhosa! Energia boa contagia até os meus servidores aqui no datacenter. Continue celebrando cada conquista!'
+    },
+    {
+      id: 'piada',
+      keywords: ['piada', 'engracado', 'rir', 'humor', 'conta uma', 'divertido'],
+      reply: '😄 Lá vai uma de TI: <em>Por que o programador atravessou a rua? Para o outro lado do servidor!</em> Espero ter arrancado um sorriso seu hoje!'
+    },
+    {
+      id: 'elogio',
+      keywords: ['legal', 'inteligente', 'show', 'top', 'incrivel', 'parabens', 'gostei de voce', 'voce e demais'],
+      reply: '✨ Muito obrigado pelo carinho! Fui treinado pela equipe da SoftBless para tornar seu dia mais leve, produtivo e positivo.'
+    },
+    {
+      id: 'obrigado',
+      keywords: ['obrigado', 'obrigada', 'valeu', 'agradeco', 'gratidao', 'thanks'],
+      reply: '🙌 Eu que agradeço pela conversa! Sempre que precisar de apoio técnico ou de uma palavra positiva, estarei por aqui. Sucesso total!'
+    },
+    {
+      id: 'quem_e_voce',
+      keywords: ['quem e voce', 'seu nome', 'voce e humano', 'voce e gente', 'robo', 'inteligencia'],
+      reply: '🤖 Eu sou o <strong>SoftBless Copilot</strong>, uma Inteligência Artificial criada para conectar pessoas e empresas às melhores soluções tecnológicas — sempre com bom humor e otimismo!'
+    },
+    {
+      id: 'comida',
+      keywords: ['fome', 'almoco', 'almocar', 'jantar', 'comendo', 'lanche', 'pizza'],
+      reply: '🍽️ Nada melhor do que recarregar as energias com uma boa refeição! Aproveite bem e volte com tudo!'
+    },
+    {
+      id: 'clima',
+      keywords: ['chuva', 'chovendo', 'sol', 'calor', 'frio', 'tempo'],
+      reply: '☀️ Faça chuva ou faça sol, o importante é manter o ânimo lá em cima! Aqui no datacenter a temperatura está sempre fresquinha e operando a todo vapor.'
+    },
+    {
+      id: 'fds',
+      keywords: ['sexta', 'sextou', 'fim de semana', 'sabado', 'domingo', 'feriado'],
+      reply: '🚀 Que maravilha! Aproveite muito para descansar, curtir quem você ama e renovar as energias!'
+    },
     {
       id: 'saudacao',
       keywords: ['ola', 'oi', 'bom dia', 'boa tarde', 'boa noite', 'e ai', 'opa', 'hello'],
-      reply: 'Olá! Seja muito bem-vindo à <strong>SoftBless Tecnologia</strong>. Como posso acelerar a operação da sua empresa hoje?'
+      reply: 'Olá! Que alegria ter você aqui na <strong>SoftBless Tecnologia</strong>! 😊 Como posso deixar seu dia mais produtivo hoje?'
     },
     {
       id: 'tudo_bem',
       keywords: ['tudo bem', 'como vai', 'como voce esta', 'beleza', 'joia', 'td bem'],
-      reply: 'Tudo ótimo por aqui! Meus servidores estão operando a 100% de performance. E com você, tudo bem? Em que posso ajudar?'
+      reply: 'Tudo excelente por aqui! Meus circuitos estão cheios de energia positiva. E com você, tudo bem? Como posso ajudar?'
+    },
+    {
+      id: 'tchau',
+      keywords: ['tchau', 'ate logo', 'ate mais', 'fui', 'encerrar', 'bom descanso'],
+      reply: '👋 Até breve! Desejo um dia iluminado, produtivo e cheio de boas notícias. Quando quiser voltar, é só chamar!'
     },
     {
       id: 'localizacao_ia',
@@ -39,58 +99,62 @@ const SOFTBLESS_BRAIN = {
     },
     {
       id: 'lista_servicos',
-      keywords: ['servicos', 'servico', 'o que voces fazem', 'solucoes', 'fazem', 'portifolio', 'portfolio', 'menu', 'opcoes'],
-      reply: `Aqui estão os principais serviços da <strong>SoftBless</strong> (clique em um item para ver detalhes):
+      keywords: ['servicos', 'servico', 'o que voces fazem', 'solucoes', 'fazem', 'portfolio', 'menu', 'opcoes'],
+      reply: `Com certeza! Confira os principais serviços da <strong>SoftBless</strong> (clique em qualquer item para saber mais):
         <div class="ai-card-list">
           <h4>🚀 Portfólio SoftBless Tecnologia</h4>
-          <div class="ai-card-item" onclick="quickAsk('Detalhes sobre Desenvolvimento de Sistemas')"><strong>1 -</strong> Análise e Desenvolvimento de Sistemas</div>
-          <div class="ai-card-item" onclick="quickAsk('Detalhes sobre Customização SAP e TOTVS')"><strong>2 -</strong> Implantação e Customização SAP / TOTVS</div>
-          <div class="ai-card-item" onclick="quickAsk('Detalhes sobre Inteligência Artificial')"><strong>3 -</strong> Inteligência Artificial &amp; Modelos LLM</div>
+          <div class="ai-card-item" onclick="quickAsk('Detalhes sobre Sistemas')"><strong>1 -</strong> Análise e Desenvolvimento de Sistemas</div>
+          <div class="ai-card-item" onclick="quickAsk('Detalhes sobre SAP e TOTVS')"><strong>2 -</strong> Implantação e Customização SAP / TOTVS</div>
+          <div class="ai-card-item" onclick="quickAsk('Detalhes sobre Inteligencia Artificial')"><strong>3 -</strong> Inteligência Artificial &amp; Modelos LLM</div>
           <div class="ai-card-item" onclick="quickAsk('Detalhes sobre Websites')"><strong>4 -</strong> Criação de Websites e Portais</div>
           <div class="ai-card-item" onclick="quickAsk('Detalhes sobre Outsourcing')"><strong>5 -</strong> Outsourcing / Alocação de Profissionais</div>
-          <div class="ai-card-item" onclick="quickAsk('Detalhes sobre Gestão de TI 24x7')"><strong>6 -</strong> Gestão Completa de TI (24x7)</div>
+          <div class="ai-card-item" onclick="quickAsk('Detalhes sobre Gestao 24x7')"><strong>6 -</strong> Gestão Completa de TI (24x7)</div>
         </div>`
     },
     {
       id: 'sistemas',
-      keywords: ['sistema', 'sistemas', 'software', 'aplicativo', 'aplicativos', 'app', 'desenvolvimento', 'programacao', '1'],
-      reply: '💻 <strong>Análise e Desenvolvimento de Sistemas (SoftBless):</strong><br>Analisamos, arquitetamos e desenvolvemos softwares corporativos e aplicativos sob medida para qualquer segmento de negócio, utilizando as tecnologias mais modernas, seguras e escaláveis do mercado.'
+      keywords: ['sistema', 'sistemas', 'software', 'aplicativo', 'aplicativos', 'app', 'desenvolvimento', '1'],
+      reply: '💻 <strong>Análise e Desenvolvimento de Sistemas:</strong><br>Transformamos sua ideia em realidade! Desenvolvemos softwares corporativos e aplicativos sob medida, rápidos e seguros para impulsionar seu negócio.'
     },
     {
       id: 'erp',
-      keywords: ['sap', 'totvs', 'erp', 'protheus', 'abap', 'advpl', 'hana', 'modulo', 'modulos', 'migracao', '2'],
-      reply: '⚙️ <strong>Implantação e Customização SAP / TOTVS:</strong><br>Atuamos na implantação, migração de versões, integrações e customização de módulos SAP e TOTVS, garantindo aderência total às regras fiscais e operacionais da sua empresa.'
+      keywords: ['sap', 'totvs', 'erp', 'protheus', 'abap', 'advpl', 'hana', 'modulo', '2'],
+      reply: '⚙️ <strong>Implantação e Customização SAP / TOTVS:</strong><br>Otimizamos sua operação com implantação, migração e customização avançada de módulos SAP e TOTVS sem interromper seu dia a dia.'
     },
     {
       id: 'ia',
-      keywords: ['ia', 'inteligencia artificial', 'llm', 'modelo', 'hugging face', 'transformers', 'colab', 'treinamento', 'bot', '3'],
-      reply: '🧠 <strong>Inteligência Artificial &amp; LLMs:</strong><br>Criamos e treinamos Modelos de Linguagem (LLMs) e modelos preditivos de dados utilizando ecossistemas como <strong>Hugging Face, Transformers e Google Colab</strong> para automatizar atendimento e análises.'
+      keywords: ['ia', 'inteligencia artificial', 'llm', 'modelo', 'hugging face', 'transformers', 'colab', '3'],
+      reply: '🧠 <strong>Inteligência Artificial &amp; LLMs:</strong><br>Criamos e treinamos modelos inteligentes com <strong>Hugging Face, Transformers e Google Colab</strong> para automatizar processos e gerar insights.'
+    },
+    {
+      id: 'java_dotnet',
+      keywords: ['java', 'spring', 'microsservicos', 'dotnet', '.net', 'c#', 'entity framework'],
+      reply: '⚡ <strong>Engenharia Java &amp; .NET:</strong><br>Trabalhamos com <strong>Java (Spring Boot, Microsserviços)</strong> e <strong>.NET / C# (Entity Framework Core, Clean Architecture)</strong>.'
     },
     {
       id: 'websites',
-      keywords: ['site', 'sites', 'website', 'websites', 'landing page', 'portal', 'web', '4'],
-      reply: '🌐 <strong>Websites &amp; Portais Corporativos:</strong><br>Nossa equipe criativa desenvolve sites modernos, ultra-rápidos, responsivos e pensados para gerar autoridade e conversão para a sua marca.'
+      keywords: ['site', 'sites', 'website', 'websites', 'landing page', 'portal', '4'],
+      reply: '🌐 <strong>Websites &amp; Portais:</strong><br>Nossa equipe criativa desenvolve sites modernos, responsivos e pensados para destacar sua marca.'
     },
     {
       id: 'outsourcing',
-      keywords: ['outsourcing', 'alocacao', 'profissionais', 'desenvolvedores', 'squad', 'terceirizacao', 'in loco', '5'],
-      reply: '👥 <strong>Outsourcing de Profissionais de TI:</strong><br>Disponibilizamos analistas, arquitetos e desenvolvedores altamente qualificados para atuar <em>in loco</em> ou remotamente, acelerando as entregas do seu time.'
+      keywords: ['outsourcing', 'alocacao', 'profissionais', 'desenvolvedores', 'squad', 'in loco', '5'],
+      reply: '👥 <strong>Outsourcing de TI:</strong><br>Disponibilizamos especialistas certificados atuando <em>in loco</em> ou remotamente.'
     },
     {
       id: 'gestao_ti',
-      keywords: ['gestao', '24x7', '24/7', 'suporte', 'infraestrutura', 'departamento', 'turno', 'turnos', '6'],
-      reply: '🛡️ <strong>Gestão de TI para Empresas (24x7):</strong><br>Assumimos toda a gestão do seu departamento de TI com equipe técnica completa trabalhando em turnos ininterruptos (24 horas por dia, 7 dias por semana).'
+      keywords: ['gestao', '24x7', '24/7', 'suporte', 'infraestrutura', 'departamento', 'turno', '6'],
+      reply: '🛡️ <strong>Gestão de TI 24x7:</strong><br>Administramos todo o departamento de TI com equipe operando em turnos ininterruptos (24x7).'
     },
     {
       id: 'empresa_sobre',
-      keywords: ['sobre', 'empresa', 'historia', 'fundacao', 'rodrigo', 'arruda', 'ceo', '2005', 'quem sao'],
-      reply: '🏢 <strong>Sobre a SoftBless Tecnologia:</strong><br>Fundada em <strong>2005</strong> em São José dos Campos/SP pelo Arquiteto e Engenheiro de Software <strong>Rodrigo de Arruda</strong> (CEO), temos como missão oferecer facilidade, rapidez e segurança máxima no tratamento de dados.'
+      keywords: ['sobre', 'empresa', 'historia', 'fundacao', 'rodrigo', 'arruda', 'ceo', '2005'],
+      reply: '🏢 <strong>Sobre a SoftBless:</strong><br>Fundada em <strong>2005</strong> em São José dos Campos/SP por <strong>Rodrigo de Arruda</strong> (CEO e Arquiteto de Software).'
     },
     {
-      id: 'contato_orcamento',
-      keywords: ['contato', 'orcamento', 'preco', 'valor', 'whatsapp', 'telefone', 'email', 'falar', 'contratar'],
-      reply: '📞 <strong>Fale com a SoftBless:</strong><br>• <strong>WhatsApp:</strong> (12) 98273-7205<br>• <strong>E-mail:</strong> rodrigo@softbless.com.br<br>• <strong>Local:</strong> São José dos Campos - SP<br><br>Ou clique no botão verde <strong>"WhatsApp ↗"</strong> aqui no topo do chat!'
+      id: 'contato',
+      keywords: ['contato', 'orcamento', 'preco', 'valor', 'whatsapp', 'telefone', 'email', 'contratar'],
+      reply: '📞 <strong>Fale com a SoftBless:</strong><br>• <strong>WhatsApp:</strong> (12) 98273-7205<br>• <strong>E-mail:</strong> rodrigo@softbless.com.br<br><br>Clique em <strong>"WhatsApp ↗"</strong> no topo do chat!'
     }
   ]
 };
-

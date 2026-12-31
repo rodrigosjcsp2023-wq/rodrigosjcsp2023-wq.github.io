@@ -62,18 +62,42 @@ function normalize(str) {
     .replace(/[^\w\s]/gi, ' ');
 }
 
+// Calcula similaridade mesmo com erros de digitação (ex: "horsa" -> "horas")
+function isFuzzyMatch(word, keyword) {
+  if (word === keyword) return true;
+  if (Math.abs(word.length - keyword.length) > 2 || word.length < 4 || keyword.length < 4) return false;
+
+  const matrix = Array.from({ length: word.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= keyword.length; j++) matrix[0][j] = j;
+
+  for (let i = 1; i <= word.length; i++) {
+    for (let j = 1; j <= keyword.length; j++) {
+      const cost = word[i - 1] === keyword[j - 1] ? 0 : 1;
+      matrix[i][j] = Math.min(
+        matrix[i - 1][j] + 1,
+        matrix[i][j - 1] + 1,
+        matrix[i - 1][j - 1] + cost
+      );
+    }
+  }
+
+  const maxEdits = keyword.length >= 6 ? 2 : 1;
+  return matrix[word.length][keyword.length] <= maxEdits;
+}
+
 function findBestResponse(rawQuery) {
   const clean = normalize(rawQuery);
   const words = clean.split(/\s+/).filter(Boolean);
 
-  // 1º Checa respostas dinâmicas (Hora, Data)
+  // 1º Checa respostas dinâmicas (Hora, Data) com tolerância a erros
   for (const handler of SOFTBLESS_BRAIN.dynamicHandlers) {
-    if (handler.keywords.some(k => clean.includes(k))) {
-      return handler.action();
-    }
+    const matched = handler.keywords.some(k =>
+      clean.includes(k) || words.some(w => isFuzzyMatch(w, k))
+    );
+    if (matched) return handler.action();
   }
 
-  // 2º Calcula pontuação de compatibilidade para cada intenção
+  // 2º Calcula pontuação para todas as intenções (exatas + aproximadas)
   let bestIntent = null;
   let highestScore = 0;
 
@@ -81,11 +105,13 @@ function findBestResponse(rawQuery) {
     let score = 0;
     for (const kw of intent.keywords) {
       if (kw.includes(' ') && clean.includes(kw)) {
-        score += 3; // Frase exata vale mais pontos
+        score += 4; // Frase exata
       } else if (words.includes(kw)) {
-        score += 2; // Palavra exata
+        score += 3; // Palavra exata
+      } else if (words.some(w => isFuzzyMatch(w, kw))) {
+        score += 2; // Palavra parecida com erro de digitação (ex: "horsa", "sitema")
       } else if (kw.length > 3 && clean.includes(kw)) {
-        score += 1; // Correspondência parcial (ex: "sistemas" bate com "sistema")
+        score += 1; // Correspondência parcial
       }
     }
     if (score > highestScore) {
@@ -98,8 +124,9 @@ function findBestResponse(rawQuery) {
     return bestIntent.reply;
   }
 
-  return `Não encontrei uma resposta exata para isso, mas posso te mostrar tudo o que fazemos! Digite <strong>"serviços"</strong> para abrir nosso menu completo ou clique em <strong>"WhatsApp ↗"</strong> para falar com nossa engenharia.`;
+  return `Adorei sua mensagem! 😊 Ainda estou aprendendo sobre todos os assuntos do universo, mas em tecnologia e inovação posso te ajudar muito! Digite <strong>"serviços"</strong> para ver o que criamos ou clique em <strong>"WhatsApp ↗"</strong> para conversar com nossa equipe.`;
 }
+
 
 function addBotHtmlReply(htmlContent) {
   const bubble = document.createElement('div');
