@@ -658,20 +658,41 @@ body.light .stack-badge,
   filter: brightness(0.65) contrast(1.2);
 }
 /* ==========================================================================
-   CORREÇÃO DE CONTRASTE - MODO CLARO (STACK TECNOLÓGICA)
+   CORREÇÃO DE CONTRASTE - TEMA CLARO (body.light-theme)
    ========================================================================== */
-html[class*="light"] .stack-card p strong,
-body[class*="light"] .stack-card p strong,
-html[data-theme="light"] .stack-card p strong,
-body[data-theme="light"] .stack-card p strong {
-  color: #0f172a !important;
-  font-weight: 700 !important;
+body.light-theme .stack-card h3 {
+  color: #0f172a;
 }
 
-html[class*="light"] .stack-badge,
-body[class*="light"] .stack-badge,
-html[data-theme="light"] .stack-badge,
-body[data-theme="light"] .stack-badge {
-  filter: brightness(0.6) contrast(1.25) !important;
+body.light-theme .stack-card strong,
+body.light-theme .stack-card p strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+body.light-theme .stack-badge {
+  filter: brightness(0.6) contrast(1.25);
+}
+
+body.light-theme .tech-specs {
+  border-top-color: #e2e8f0;
+}
+
+body.light-theme .tech-specs li {
+  color: #0369a1;
+  background: #e0f2fe;
+  border-color: #bae6fd;
+}
+
+/* Corrige os botões de filtro da Stack Tecnológica (Todas, IA & LLMs, etc.) */
+body.light-theme .tab-btn:hover {
+  border-color: var(--emerald);
+  color: #0f172a;
+}
+
+body.light-theme .tab-btn.active {
+  background: linear-gradient(135deg, var(--emerald), var(--blue));
+  color: #ffffff;
+  border-color: transparent;
 }
 
