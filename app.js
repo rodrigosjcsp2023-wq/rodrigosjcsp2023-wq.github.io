@@ -366,3 +366,21 @@ if (termForm) {
     }
   });
 }
+// Detecta automaticamente a cidade e estado do visitante pelo IP
+async function detectVisitorLocation() {
+  const cityEl = document.getElementById('visitor-city');
+  if (!cityEl) return;
+
+  try {
+    const res = await fetch('https://ipwho.is');
+    const data = await res.json();
+
+    if (data && data.success && data.city && data.region_code) {
+      cityEl.textContent = `${data.city} • ${data.region_code}`;
+    }
+  } catch (err) {
+    // Se falhar ou houver bloqueador, mantém "SJC • SP"
+  }
+}
+
+detectVisitorLocation();
