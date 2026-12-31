@@ -546,7 +546,7 @@ function sendSimulationToWhatsApp() {
   const phone = '5512982737205';
   const intro = typeof userName !== 'undefined' && userName ? `Olá Rodrigo! Meu nome é ${userName}.` : 'Olá Rodrigo!';
   const text = `${intro} Fiz uma simulação no site da SoftBless:\n• Projeto: ${item.title}\n• Stack: ${item.stack}\n• Squad: ${item.squad}`;
-  window.open('https://wa.me' + phone + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+  window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
 }
 // Controle de Abas Principais (Workspace View)
 function openWorkspaceTab(tabId, btnElement) {
