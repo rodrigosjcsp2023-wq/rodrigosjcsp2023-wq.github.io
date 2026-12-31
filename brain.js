@@ -127,10 +127,12 @@ const SOFTBLESS_BRAIN = {
       id: 'nome_do_bot',
       keywords: [
         'como voce se chama', 'qual seu nome', 'qual o seu nome',
-        'como se chama', 'seu nome', 'tem nome', 'posso te chamar de'
+        'voce tem um nome', 'voce tem nome', 'como se chama',
+        'seu nome', 'tem nome', 'posso te chamar de'
       ],
       reply: '🤖 Oficialmente eu me chamo <strong>SoftBless Copilot</strong>, mas você pode me chamar de <strong>Amigo</strong>! 😊<br><br>Estou aqui 24 horas por dia pronto para ajudar você com tecnologia, ideias ou uma boa conversa!'
     },
+
     {
       id: 'como_foi_criado',
       keywords: [
