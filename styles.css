@@ -696,3 +696,40 @@ body.light-theme .tab-btn.active {
   border-color: transparent;
 }
 
+ .sb-security-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px 0;
+    margin-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .sb-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 8px;
+    padding: 8px 14px;
+  }
+
+  .sb-badge-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .sb-badge-title {
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .sb-badge-sub {
+    color: #94a3b8;
+    font-size: 11px;
+  }
