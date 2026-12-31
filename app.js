@@ -52,6 +52,7 @@ const feed = document.getElementById('chat-feed');
 const form = document.getElementById('ai-form');
 const input = document.getElementById('ai-input');
 let lastTopic = 'Soluções de TI';
+let userName = '';
 
 // Normaliza texto (remove acentos e pontuação para entender frases parciais)
 function normalize(str) {
@@ -96,6 +97,16 @@ function findBestResponse(rawQuery) {
 
   let bestReply = null;
   let highestScore = 0;
+
+
+  // Detecta quando o visitante diz o nome (ex: "me chamo Pedro", "meu nome é Ana", "sou o Carlos")
+  const nameMatch = rawQuery.match(/(?:me chamo|meu nome e|meu nome é|sou o|sou a|pode me chamar de)\s+([a-zA-ZÀ-ÿ]+)/i);
+  if (nameMatch && nameMatch[1]) {
+    const rawName = nameMatch[1];
+    userName = rawName.charAt(0).toUpperCase() + rawName.slice(1).toLowerCase();
+    return `Muito prazer, <strong>${userName}</strong>! 😊 Que alegria conhecer você! Como posso ajudar você e sua empresa hoje?`;
+  }
+
 
   // 1º Avalia respostas dinâmicas (Hora e Data) dentro da pontuação
   const isAskingDate = ['dia', 'data', 'mes', 'ano', 'semana'].some(k =>
@@ -178,10 +189,11 @@ form.addEventListener('submit', (e) => {
 
 function sendToWhatsApp() {
   const phone = '5512982737205';
-  const msg = encodeURIComponent(`Olá Rodrigo! Estava no site da SoftBless conversando com o Copilot sobre: ${lastTopic}`);
-  const url = 'https://wa.me/' + phone + '?text=' + msg;
-  window.open(url, '_blank');
+  const intro = userName ? `Olá Rodrigo! Meu nome é ${userName}, estava` : 'Olá Rodrigo! Estava';
+  const msg = encodeURIComponent(`${intro} no site da SoftBless conversando com o Copilot sobre: ${lastTopic}`);
+  window.open('https://wa.me/' + phone + '?text=' + msg, '_blank');
 }
+
 
 // 3. Filtro do Quadro Técnico de Tecnologias
 function filterTech(category, btnElement) {

@@ -59,7 +59,10 @@ const SOFTBLESS_BRAIN = {
     },
     {
       id: 'quem_sou_eu',
-      keywords: ['sabe quem eu sou', 'quem eu sou', 'sabe meu nome', 'me conhece', 'voce me conhece'],
+      keywords: [
+        'sabe quem eu sou', 'sabe quem sou eu', 'quem eu sou', 'quem sou eu',
+        'sabe meu nome', 'me conhece', 'voce me conhece'
+      ],
       reply: '😄 Ainda não sei o seu nome porque os meus sensores de privacidade respeitam 100% a LGPD! Mas adoraria conhecer você melhor — e se quiser conversar direto com o <strong>Rodrigo</strong> e a nossa equipe, é só clicar em <strong>"WhatsApp ↗"</strong>!'
     },
     {
