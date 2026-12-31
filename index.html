@@ -93,16 +93,56 @@ e criminais cabíveis na legislação brasileira.
 <button type="button" onclick="quickAsk('ia')">Modelos LLM</button>
 <button type="button" onclick="quickAsk('outsourcing')">Outsourcing</button>
 </div>
-<form id="ai-form" class="chat-form"><input id="ai-input" type="text" placeholder="Ex: Preciso de um sistema ou saber os serviços..." required><button type="submit">Enviar</button></form>
+
+<form id="ai-form" class="chat-form">
+  <input id="ai-input" type="text" placeholder="Ex: Preciso de um sistema ou saber os serviços..." required>
+  <button type="button" id="voice-btn" class="btn-mic" title="Falar por voz" aria-label="Falar por voz">🎙️</button>
+  <button type="submit">Enviar</button>
+</form>
+
+
 </div>
 </section>
 
-<section id="sobre" class="section split-panel">
-<div><span class="eyebrow">// SOBRE A SOFTBLESS</span><h2>Segurança e agilidade no tratamento de dados desde 2005</h2><p>Criada em <strong>São José dos Campos/SP</strong> por <strong>Rodrigo de Arruda</strong> (Arquiteto, Engenheiro de Software e CEO), a SoftBless entrega soluções sob medida com equipe focada nos objetivos estratégicos de cada cliente.</p></div>
-<div class="pillars"><div class="pillar"><span>01</span> Atendemos diversos segmentos de negócio</div><div class="pillar"><span>02</span> Equipe técnica e comercial alinhada ao ROI</div><div class="pillar"><span>03</span> Stack atualizada com tecnologias de ponta</div></div>
-</section>
 
-<section id="solucoes" class="section">
+
+<!-- Barra de Controle por Abas (Mostra apenas o que o cliente quer ver) -->
+<nav class="workspace-tabs" role="tablist" aria-label="Navegação de Conteúdo">
+  <button type="button" class="ws-tab active" data-target="sobre" onclick="openWorkspaceTab('sobre', this)">
+    🏢 Sobre &amp; Contato
+  </button>
+  <button type="button" class="ws-tab" data-target="solucoes" onclick="openWorkspaceTab('solucoes', this)">
+    🚀 Nossos Serviços
+  </button>
+  <button type="button" class="ws-tab" data-target="tecnologias" onclick="openWorkspaceTab('tecnologias', this)">
+    ⚡ Stack Tecnológica
+  </button>
+  <button type="button" class="ws-tab" data-target="simulador" onclick="openWorkspaceTab('simulador', this)">
+    🛠️ Simulador de Squad
+  </button>
+</nav>
+
+
+<!-- Aba 4: Sobre & Contato -->
+<div id="sobre" class="tab-pane active">
+  <section class="section split-panel">
+    <div>
+      <span class="eyebrow">// SOBRE A SOFTBLESS</span>
+      <h2>Segurança e agilidade no tratamento de dados desde 2005</h2>
+      <p>Criada em <strong>São José dos Campos/SP</strong> por <strong>Rodrigo de Arruda</strong> (Arquiteto, Engenheiro de Software e CEO), a SoftBless entrega soluções sob medida com equipe focada nos objetivos estratégicos de cada cliente.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><span>01</span> Atendemos diversos segmentos de negócio</div>
+      <div class="pillar"><span>02</span> Equipe técnica e comercial alinhada ao ROI</div>
+      <div class="pillar"><span>03</span> Stack atualizada com tecnologias de ponta</div>
+    </div>
+  </section>
+
+
+</div>
+
+
+<section id="solucoes" class="section tab-pane">
 <div class="sec-title"><span class="eyebrow">// PORTFÓLIO DE SERVIÇOS</span><h2>O que desenvolvemos para sua operação</h2></div>
 <div class="srv-grid">
 <article class="srv-card"><span class="srv-num">01 • SOFTWARE</span><h3>Sistemas e Aplicativos</h3><p>Análise e desenvolvimento de plataformas web e mobile corporativas sob medida.</p><button type="button" class="srv-btn" onclick="askFromService('Sistemas e Aplicativos')">Consultar IA →</button></article>
@@ -115,12 +155,12 @@ e criminais cabíveis na legislação brasileira.
 </section>
 
     <!-- Quadro Técnico de Tecnologias -->
-    <section id="tecnologias" class="section">
-      <div class="sec-head">
-        <span class="kicker">ENGENHARIA &amp; ARQUITETURA</span>
-        <h2>Stack Tecnológica &amp; Especialidades</h2>
-        <p class="sec-sub">Utilizamos ecossistemas consolidados e arquiteturas modernas para entregar alta disponibilidade, segurança e escalabilidade.</p>
-      </div>
+    <section id="tecnologias" class="section tab-pane">
+		<div class="sec-head">
+			<span class="eyebrow">// ENGENHARIA &amp; ARQUITETURA</span>
+			<h2>Stack Tecnológica &amp; Especialidades</h2>
+			<p class="sec-sub">Utilizamos ecossistemas consolidados e arquiteturas modernas para entregar alta disponibilidade, segurança e escalabilidade.</p>
+		</div>
 
       <!-- Abas de Filtro -->
       <div class="tech-tabs" role="tablist">
@@ -225,6 +265,46 @@ e criminais cabíveis na legislação brasileira.
       </div>
     </section>
 
+<!-- Simulador Interativo de Arquitetura & Squad -->
+<section id="simulador" class="section tab-pane">
+  <div class="sec-title">
+    <span class="eyebrow">// ARQUITETURA SOB MEDIDA</span>
+    <h2>Simulador de Solução &amp; Squad</h2>
+  </div>
+
+  <div class="sim-panel">
+    <div class="sim-controls">
+      <div class="sim-group">
+        <label>1. Qual é o foco principal do projeto?</label>
+        <div class="sim-options" id="sim-focus">
+          <button type="button" class="sim-opt active" data-val="erp">ERP SAP / TOTVS</button>
+          <button type="button" class="sim-opt" data-val="ia">IA &amp; Modelos LLM</button>
+          <button type="button" class="sim-opt" data-val="sistema">Sistema / App Web</button>
+          <button type="button" class="sim-opt" data-val="squad">Outsourcing / TI 24x7</button>
+        </div>
+      </div>
+
+      <div class="sim-group">
+        <label>2. Qual o porte ou urgência da operação?</label>
+        <div class="sim-options" id="sim-scale">
+          <button type="button" class="sim-opt active" data-val="agile">Entrega Rápida / MVP</button>
+          <button type="button" class="sim-opt" data-val="enterprise">Operação Corporativa Crítica</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim-result" id="sim-result">
+      <span class="sim-badge">DIAGNÓSTICO RECOMENDADO</span>
+      <h3 id="sim-title">Customização &amp; Integração ERP SAP / TOTVS</h3>
+      <ul class="sim-specs">
+        <li><strong>Stack:</strong> <span id="sim-stack">SAP ABAP / OData ou TOTVS ADVPL / REST API</span></li>
+        <li><strong>Squad Ideal:</strong> <span id="sim-squad">1 Arquiteto ERP + 1 Consultor Funcional/Dev Sênior</span></li>
+        <li><strong>Início Estimado:</strong> <span id="sim-time">Imediato (48h) • Entregas semanais</span></li>
+      </ul>
+      <button type="button" class="btn-cta" onclick="sendSimulationToWhatsApp()">Enviar Diagnóstico no WhatsApp ↗</button>
+    </div>
+  </div>
+</section>
 
 
 <section id="contato" class="section contact-strip">
