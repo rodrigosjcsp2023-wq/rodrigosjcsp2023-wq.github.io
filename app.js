@@ -329,7 +329,9 @@ SERVER_COMMANDS.sysinfo = SERVER_COMMANDS.uname;
 
 if (topTerminal && termInput) {
   topTerminal.addEventListener('mouseenter', () => setTimeout(() => termInput.focus(), 120));
+  topTerminal.addEventListener('mouseleave', () => termInput.blur());
 }
+
 
 if (termForm) {
   termForm.addEventListener('submit', async (e) => {
@@ -544,7 +546,7 @@ document.querySelectorAll('#sim-scale .sim-opt').forEach(btn => {
 function sendSimulationToWhatsApp() {
   const item = SIM_DATA[currentFocus][currentScale];
   const phone = '5512982737205';
-  const intro = typeof userName !== 'undefined' && userName ? `Olá Rodrigo! Meu nome é ${userName}.` : 'Olá Rodrigo!';
+  const intro = typeof userName !== 'undefined' && userName ? `Olá! Meu nome é ${userName}.` : 'Olá Rodrigo!';
   const text = `${intro} Fiz uma simulação no site da SoftBless:\n• Projeto: ${item.title}\n• Stack: ${item.stack}\n• Squad: ${item.squad}`;
   window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
 }
@@ -581,3 +583,30 @@ document.querySelectorAll('a[href="#sobre"], a[href="#solucoes"], a[href="#tecno
     navigateToTab(tabToOpen);
   });
 });
+
+
+// Alternador de Tema (Escuro Padrão <-> Claro Clean White)
+const themeToggleBtn = document.getElementById('theme-toggle');
+
+function applyTheme(isLight) {
+  if (isLight) {
+    document.body.classList.add('light-theme');
+    if (themeToggleBtn) themeToggleBtn.textContent = '🌙 Modo Escuro';
+  } else {
+    document.body.classList.remove('light-theme');
+    if (themeToggleBtn) themeToggleBtn.textContent = '☀️ Modo Claro';
+  }
+}
+
+// Mantém o escuro como padrão, mas respeita se o usuário já trocou antes
+const savedTheme = localStorage.getItem('softbless-theme');
+if (savedTheme === 'light') applyTheme(true);
+
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener('click', () => {
+    const isLight = !document.body.classList.contains('light-theme');
+    applyTheme(isLight);
+    localStorage.setItem('softbless-theme', isLight ? 'light' : 'dark');
+  });
+}
+

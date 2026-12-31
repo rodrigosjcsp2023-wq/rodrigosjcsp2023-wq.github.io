@@ -488,3 +488,140 @@ body{background-color:var(--bg);background-image:linear-gradient(rgba(16,185,129
 .split-panel {
   border: none !important;
 }
+
+/* Botão de Troca de Tema no Topo */
+.btn-theme {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+.btn-theme:hover {
+  border-color: var(--emerald);
+  background: rgba(16, 185, 129, 0.16);
+}
+
+/* =========================================================
+   TEMA CLARO (CLEAN WHITE) - ATIVADO AO CLICAR NO BOTÃO
+   ========================================================= */
+body.light-theme {
+  --bg: #f4f7fa;
+  --panel: #ffffff;
+  --border: #cbd5e1;
+  --emerald: #059669;
+  --blue: #2563eb;
+  --text: #0f172a;
+  --muted: #475569;
+  background-color: #f4f7fa;
+  background-image:
+    linear-gradient(rgba(5, 150, 105, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(5, 150, 105, 0.06) 1px, transparent 1px);
+}
+
+body.light-theme .topbar {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid #e2e8f0;
+}
+body.light-theme .brand-name { color: #0f172a; }
+body.light-theme .btn-theme {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+body.light-theme .side-rail {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+}
+body.light-theme .copilot-box,
+body.light-theme .split-panel,
+body.light-theme .contact-strip,
+body.light-theme .srv-card,
+body.light-theme .stack-card,
+body.light-theme .sim-panel,
+body.light-theme .telemetry-bar,
+body.light-theme .workspace-tabs {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+body.light-theme .bubble.bot,
+body.light-theme .pillar,
+body.light-theme .sim-result,
+body.light-theme .sim-opt,
+body.light-theme .tab-btn,
+body.light-theme .chat-form input {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+body.light-theme .sim-result h3,
+body.light-theme .tele-item strong,
+body.light-theme .sim-group label {
+  color: #0f172a;
+}
+body.light-theme .ws-tab:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+body.light-theme .ws-tab.active,
+body.light-theme .btn-cta,
+body.light-theme .bubble.user {
+  color: #ffffff;
+}
+/* Ajuste de espaçamento e alinhamento em 1 linha no Topo */
+.top-inner {
+  gap: 14px;
+}
+
+.top-terminal {
+  width: 310px;
+  flex-shrink: 1;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.status-pill {
+  white-space: nowrap;
+  font-size: 0.78rem;
+}
+
+.top-actions .btn-cta {
+  white-space: nowrap;
+  padding: 9px 16px;
+  font-size: 0.82rem;
+}
+
+.btn-theme {
+  padding: 8px 12px;
+  font-size: 0.78rem;
+}
+/* Fecha o terminal imediatamente ao tirar o mouse (ignora foco preso no input) */
+.top-terminal:focus-within .term-drawer {
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.top-terminal:hover .term-drawer {
+  max-height: 290px !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+/* Fundo sólido para leitura perfeita sobre o tema claro */
+body.light-theme .term-drawer {
+  background: #070d17;
+}

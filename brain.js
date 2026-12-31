@@ -67,7 +67,7 @@ const SOFTBLESS_BRAIN = {
       ],
       reply: `🤝 <strong>Com certeza!</strong> Nossa equipe de especialistas, coordenadores e liderança técnica está pronta para atender você diretamente.<br><br>
         Clique no botão abaixo para iniciar a conversa agora mesmo pelo WhatsApp:<br><br>
-        <button type="button" onclick="window.open('https://wa.me' + '5512982737205' + '?text=' + encodeURIComponent('Olá! Estava no site da SoftBless e gostaria de conversar com um especialista.'), '_blank', 'noopener,noreferrer')" style="background:#10b981;color:#041014;font-weight:800;border:none;padding:9px 16px;border-radius:8px;cursor:pointer;">
+        <button type="button" onclick="window.open('https://wa.me/' + '5512982737205' + '?text=' + encodeURIComponent('Olá! Estava no site da SoftBless e gostaria de conversar com um especialista.'), '_blank', 'noopener,noreferrer')" style="background:#10b981;color:#041014;font-weight:800;border:none;padding:9px 16px;border-radius:8px;cursor:pointer;">
           💬 Falar com Especialista no WhatsApp ↗
         </button>`
     },
