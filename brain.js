@@ -122,6 +122,34 @@ const SOFTBLESS_BRAIN = {
       keywords: ['chuva', 'chovendo', 'sol', 'calor', 'frio', 'tempo'],
       reply: '☀️ Faça chuva ou faça sol, o importante é manter o ânimo lá em cima! Aqui no datacenter a temperatura está sempre fresquinha e operando a todo vapor.'
     },
+	
+    {
+      id: 'nome_do_bot',
+      keywords: [
+        'como voce se chama', 'qual seu nome', 'qual o seu nome',
+        'como se chama', 'seu nome', 'tem nome', 'posso te chamar de'
+      ],
+      reply: '🤖 Oficialmente eu me chamo <strong>SoftBless Copilot</strong>, mas você pode me chamar de <strong>Amigo</strong>! 😊<br><br>Estou aqui 24 horas por dia pronto para ajudar você com tecnologia, ideias ou uma boa conversa!'
+    },
+    {
+      id: 'como_foi_criado',
+      keywords: [
+        'como voce foi criado', 'quem te criou', 'como foi feito',
+        'como voce funciona', 'qual sua tecnologia', 'como foi desenvolvido',
+        'arquitetura', 'fui criado'
+      ],
+      reply: '⚡ Fui criado por <strong>mentes brilhantes</strong> da engenharia de software e opero em um <strong>sistema de alta tecnologia</strong>!<br><br>Minha arquitetura combina processamento de linguagem natural, redes neurais, algoritmos de busca semântica e infraestrutura em nuvem de alta disponibilidade para responder você em milissegundos.'
+    },
+    {
+      id: 'de_onde_vem',
+      keywords: [
+        'de onde voce vem', 'onde voce nasceu', 'qual sua origem',
+        'de onde voce e', 'onde voce mora', 'onde vive'
+      ],
+      reply: '🚀 Eu venho do universo dos dados e da inovação! Nasci da engenharia da <strong>SoftBless</strong> — fundada no polo tecnológico de <strong>São José dos Campos/SP</strong> — e hoje vivo dentro de um <strong>datacenter de alta performance no Brasil</strong>, conectado ao mundo inteiro!'
+    },
+	
+	
     {
       id: 'fds',
       keywords: ['sexta', 'sextou', 'fim de semana', 'sabado', 'domingo', 'feriado'],
