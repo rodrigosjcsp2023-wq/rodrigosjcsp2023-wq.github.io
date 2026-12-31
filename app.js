@@ -560,20 +560,24 @@ function openWorkspaceTab(tabId, btnElement) {
   if (targetBtn) targetBtn.classList.add('active');
 }
 
-// Conecta os cliques do Menu Lateral Esquerdo às Abas
-document.querySelectorAll('.rail-item').forEach(link => {
+// Função única para abrir a aba e rolar com a margem exata abaixo do topo
+function navigateToTab(tabId) {
+  openWorkspaceTab(tabId);
+
+  const tabsBar = document.querySelector('.workspace-tabs');
+  if (tabsBar) {
+    const topbarHeight = document.querySelector('.topbar')?.offsetHeight || 74;
+    const targetPosition = tabsBar.getBoundingClientRect().top + window.scrollY - topbarHeight - 18;
+    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+  }
+}
+
+// Aplica a navegação com margem para o Menu Lateral, botão Sobre e botão do Topo
+document.querySelectorAll('a[href="#sobre"], a[href="#solucoes"], a[href="#tecnologias"], a[href="#simulador"], a[href="#contato"]').forEach(link => {
   link.addEventListener('click', (e) => {
-    const href = link.getAttribute('href');
-    if (!href || href === '#') return;
-
     e.preventDefault();
-    const cleanId = href.replace('#', '');
+    const cleanId = link.getAttribute('href').replace('#', '');
     const tabToOpen = cleanId === 'contato' ? 'sobre' : cleanId;
-
-    openWorkspaceTab(tabToOpen);
-
-    const tabsBar = document.querySelector('.workspace-tabs');
-    if (tabsBar) tabsBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    navigateToTab(tabToOpen);
   });
 });
-

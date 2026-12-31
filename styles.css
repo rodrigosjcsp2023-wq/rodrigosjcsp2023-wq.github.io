@@ -477,6 +477,7 @@ body{background-color:var(--bg);background-image:linear-gradient(rgba(16,185,129
 
 .tab-pane.active {
   display: block;
+  min-height: calc(100vh - 180px);
 }
 
 @keyframes fadeTab {
