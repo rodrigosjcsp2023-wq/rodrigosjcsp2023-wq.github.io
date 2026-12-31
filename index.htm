@@ -197,7 +197,7 @@ e criminais cabíveis na legislação brasileira.
       <!-- Abas de Filtro -->
       <div class="tech-tabs" role="tablist">
         <button type="button" class="tab-btn active" onclick="filterTech('all', this)">Todas</button>
-        <button type="button" class="tab-btn" onclick="filterTech('ai', this)">IA &amp; LLMs</button>
+        <button type="button" class="tab-btn" onclick="filterTech('ai', this)">Engenharia de IA</button>
         <button type="button" class="tab-btn" onclick="filterTech('backend', this)">Java &amp; .NET</button>
         <button type="button" class="tab-btn" onclick="filterTech('erp', this)">SAP &amp; TOTVS</button>
         <button type="button" class="tab-btn" onclick="filterTech('web', this)">Web, Cloud &amp; Dados</button>
@@ -205,20 +205,53 @@ e criminais cabíveis na legislação brasileira.
 
       <!-- Grid de Detalhes Técnicos -->
       <div class="stack-grid" id="stack-grid">
-        <!-- LLM & IA (com os dados do site original + detalhes técnicos) -->
-        <article class="stack-card" data-cat="ai">
-          <div class="stack-top">
-            <span class="stack-badge purple">IA &amp; LLMs</span>
-            <span class="stack-ver">Hugging Face • Transformers</span>
-          </div>
-          <h3>Modelos LLM &amp; Inteligência Artificial</h3>
-          <p>Criação, fine-tuning e treinamento de Large Language Models (LLMs) e modelos preditivos utilizando <strong>Hugging Face, Transformers, PyTorch e Google Colab</strong>, com pipelines RAG para bases corporativas.</p>
-          <ul class="tech-specs">
-            <li>Fine-tuning &amp; Embeddings</li>
-            <li>Pipelines RAG</li>
-            <li>Google Colab &amp; Python</li>
-          </ul>
-        </article>
+   
+<!-- Card 1: Engenharia de IA & Agentes -->
+<article class="stack-card" data-cat="ai">
+  <div class="stack-top">
+    <span class="stack-badge purple">AI Engineering</span>
+    <span class="stack-ver">LangChain • OpenAI • PyTorch</span>
+  </div>
+  <h3>Engenharia de IA &amp; Agentes Inteligentes</h3>
+  <p>Desenvolvimento de aplicações cognitivas, <strong>agentes autônomos</strong> e copilots corporativos integrados a sistemas legados, com orquestração de modelos e processamento vetorial.</p>
+  <ul class="tech-specs">
+    <li>Agentes &amp; Copilots</li>
+    <li>LangChain &amp; LlamaIndex</li>
+    <li>Fine-tuning &amp; PyTorch</li>
+  </ul>
+</article>
+
+<!-- Card 2: Automação & Integração de IA -->
+<article class="stack-card" data-cat="ai">
+  <div class="stack-top">
+    <span class="stack-badge cyan">IA &amp; Automação</span>
+    <span class="stack-ver">APIs de IA • RAG • Python</span>
+  </div>
+  <h3>Desenvolvimento &amp; Integração de IA</h3>
+  <p>Criação de soluções sob medida com <strong>IA Generativa</strong>, modelos preditivos e busca semântica em bases corporativas, conectando LLMs a fluxos operacionais via APIs de alta vazão.</p>
+  <ul class="tech-specs">
+    <li>IA Generativa &amp; APIs</li>
+    <li>Automação Inteligente</li>
+    <li>Pipelines RAG &amp; Python</li>
+  </ul>
+</article>
+
+<!-- Card 3: Arquitetura de IA & Sistemas Cognitivos -->
+<article class="stack-card" data-cat="ai">
+  <div class="stack-top">
+    <span class="stack-badge blue">Enterprise AI</span>
+    <span class="stack-ver">LLM • Vector DB • MLOps</span>
+  </div>
+  <h3>Arquitetura de IA &amp; Sistemas Cognitivos</h3>
+  <p>Engenharia de software orientada à Inteligência Artificial unindo <strong>LLMs privados</strong>, <strong>bancos vetoriais</strong> e modelos hospedados com <strong>Hugging Face</strong> para governança e segurança de dados.</p>
+  <ul class="tech-specs">
+    <li>Vector Databases</li>
+    <li>LLMs Privados &amp; Seguros</li>
+    <li>Hugging Face &amp; MLOps</li>
+  </ul>
+</article>
+
+		  
 
         <!-- Java -->
         <article class="stack-card" data-cat="backend">
