@@ -96,11 +96,12 @@ const SOFTBLESS_BRAIN = {
     {
       id: 'tudo_bem',
       keywords: [
-        'tudo bem', 'voce esta bem', 'vc esta bem', 'esta bem', 'ta bem',
-        'como vai', 'como voce esta', 'como vc esta', 'beleza', 'joia', 'td bem'
+        'tudo bem', 'tudo certo', 'aqui tudo certo', 'voce esta bem', 'esta bem',
+        'como vai', 'como voce esta', 'beleza', 'joia'
       ],
       reply: '❄️ Estou muito bem, obrigado por perguntar! Aqui no meu datacenter no Brasil a temperatura está perfeitamente climatizada a <strong>19°C</strong>, com todos os servidores operando a 100% de performance para atender você e a sua empresa.<br><br>E com você, tudo ótimo por aí? Como posso te ajudar hoje?'
     },
+
     {
       id: 'tchau',
       keywords: ['tchau', 'ate logo', 'ate mais', 'fui', 'encerrar', 'bom descanso'],

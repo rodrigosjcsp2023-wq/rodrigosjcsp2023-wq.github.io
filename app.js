@@ -55,13 +55,48 @@ let lastTopic = 'Soluções de TI';
 let userName = '';
 
 // Normaliza texto (remove acentos e pontuação para entender frases parciais)
+const CHAT_SLANG = {
+  vc: 'voce',
+  vcs: 'voces',
+  td: 'tudo',
+  tdb: 'tudo bem',
+  blz: 'beleza',
+  obg: 'obrigado',
+  obgd: 'obrigado',
+  vlw: 'valeu',
+  pfv: 'por favor',
+  pq: 'porque',
+  qto: 'quanto',
+  qts: 'quantos',
+  q: 'que',
+  eh: 'e',
+  ta: 'esta',
+  to: 'estou',
+  tb: 'tambem',
+  tbm: 'tambem',
+  hj: 'hoje',
+  msg: 'mensagem',
+  hrs: 'horas',
+  hr: 'hora',
+  cmg: 'comigo',
+  ctg: 'contigo',
+  sjc: 'sao jose dos campos'
+};
+
 function normalize(str) {
-  return str
+  const clean = str
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^\w\s]/gi, ' ');
+
+  return clean
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(word => CHAT_SLANG[word] || word)
+    .join(' ');
 }
+
 
 // Calcula similaridade mesmo com erros de digitação (ex: "horsa" -> "horas")
 function isFuzzyMatch(word, keyword) {
