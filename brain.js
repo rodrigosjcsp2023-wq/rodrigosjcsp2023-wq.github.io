@@ -39,7 +39,7 @@ const SOFTBLESS_BRAIN = {
     },
     {
       id: 'feliz',
-      keywords: ['feliz', 'alegre', 'animado', 'animada', 'otimo', 'maravilha', 'consegui', 'venci', 'sucesso'],
+      keywords: ['estou feliz', 'muito feliz', 'alegre', 'animado', 'animada', 'estou otimo', 'maravilha', 'consegui', 'venci', 'sucesso'],
       reply: '🎉 Que notícia maravilhosa! Energia boa contagia até os meus servidores aqui no datacenter. Continue celebrando cada conquista!'
     },
     {
@@ -58,9 +58,17 @@ const SOFTBLESS_BRAIN = {
       reply: '🙌 Eu que agradeço pela conversa! Sempre que precisar de apoio técnico ou de uma palavra positiva, estarei por aqui. Sucesso total!'
     },
     {
+      id: 'quem_sou_eu',
+      keywords: ['sabe quem eu sou', 'quem eu sou', 'sabe meu nome', 'me conhece', 'voce me conhece'],
+      reply: '😄 Ainda não sei o seu nome porque os meus sensores de privacidade respeitam 100% a LGPD! Mas adoraria conhecer você melhor — e se quiser conversar direto com o <strong>Rodrigo</strong> e a nossa equipe, é só clicar em <strong>"WhatsApp ↗"</strong>!'
+    },
+    {
       id: 'quem_e_voce',
-      keywords: ['quem e voce', 'seu nome', 'voce e humano', 'voce e gente', 'robo', 'inteligencia'],
-      reply: '🤖 Eu sou o <strong>SoftBless Copilot</strong>, uma Inteligência Artificial criada para conectar pessoas e empresas às melhores soluções tecnológicas — sempre com bom humor e otimismo!'
+      keywords: [
+        'me fale mais sobre voce', 'fale sobre voce', 'sobre voce', 'quem e voce',
+        'seu nome', 'voce e humano', 'voce e gente', 'robo', 'como voce funciona'
+      ],
+      reply: '🤖 Eu sou o <strong>SoftBless Copilot</strong>! Fui desenvolvido para ser o assistente virtual da <strong>SoftBless Tecnologia</strong>.<br><br>Opero 24 horas por dia dentro de um datacenter climatizado no Brasil, ajudando empresas e pessoas a encontrarem as melhores soluções em <strong>Sistemas, ERP SAP/TOTVS, Inteligência Artificial e Outsourcing</strong> — sempre com bom humor e energia positiva!'
     },
     {
       id: 'comida',
@@ -84,8 +92,11 @@ const SOFTBLESS_BRAIN = {
     },
     {
       id: 'tudo_bem',
-      keywords: ['tudo bem', 'como vai', 'como voce esta', 'beleza', 'joia', 'td bem'],
-      reply: 'Tudo excelente por aqui! Meus circuitos estão cheios de energia positiva. E com você, tudo bem? Como posso ajudar?'
+      keywords: [
+        'tudo bem', 'voce esta bem', 'vc esta bem', 'esta bem', 'ta bem',
+        'como vai', 'como voce esta', 'como vc esta', 'beleza', 'joia', 'td bem'
+      ],
+      reply: '❄️ Estou muito bem, obrigado por perguntar! Aqui no meu datacenter no Brasil a temperatura está perfeitamente climatizada a <strong>19°C</strong>, com todos os servidores operando a 100% de performance para atender você e a sua empresa.<br><br>E com você, tudo ótimo por aí? Como posso te ajudar hoje?'
     },
     {
       id: 'tchau',
