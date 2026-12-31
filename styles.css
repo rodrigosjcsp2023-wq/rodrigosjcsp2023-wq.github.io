@@ -81,3 +81,135 @@ body{background-color:var(--bg);background-image:linear-gradient(rgba(16,185,129
 .footer{text-align:center;padding:32px 0;color:var(--muted);font-size:.85rem}
 
 @media(max-width:900px){.hero-stage,.split-panel{grid-template-columns:1fr}.status-pill{display:none}}
+/* Quadro Técnico de Tecnologias */
+.sec-sub {
+  color: var(--muted);
+  max-width: 680px;
+  margin-top: 8px;
+  font-size: 0.98rem;
+}
+
+.tech-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.tab-btn {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--muted);
+  padding: 9px 18px;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--cyan);
+  color: #fff;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.3);
+}
+
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 22px;
+}
+
+.stack-card {
+  background: rgba(11, 18, 34, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 20px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stack-card:hover {
+  transform: translateY(-5px);
+  border-color: #22d3ee;
+  box-shadow: 0 14px 36px rgba(6, 182, 212, 0.15);
+}
+
+.stack-card.hidden {
+  display: none;
+}
+
+.stack-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.stack-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.stack-badge.purple { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+.stack-badge.cyan { background: rgba(6, 182, 212, 0.2); color: #67e8f9; }
+.stack-badge.blue { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+.stack-badge.amber { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+.stack-badge.emerald { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+.stack-badge.pink { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; }
+
+.stack-ver {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-family: monospace;
+}
+
+.stack-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.stack-card p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.stack-card strong {
+  color: #e2e8f0;
+}
+
+.tech-specs {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.tech-specs li {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+

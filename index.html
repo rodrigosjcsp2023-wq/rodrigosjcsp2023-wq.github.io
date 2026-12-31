@@ -71,24 +71,118 @@
 </div>
 </section>
 
-<section id="tecnologias" class="section">
-<div class="sec-title"><span class="eyebrow">// RADAR TECNOLÓGICO</span><h2>Principais Tecnologias &amp; Arquiteturas</h2></div>
-<div class="tech-tabs">
-<button type="button" class="tab-btn active" onclick="filterTech('all', this)">Todas</button>
-<button type="button" class="tab-btn" onclick="filterTech('ai', this)">IA &amp; LLMs</button>
-<button type="button" class="tab-btn" onclick="filterTech('backend', this)">Java &amp; .NET</button>
-<button type="button" class="tab-btn" onclick="filterTech('erp', this)">SAP &amp; TOTVS</button>
-<button type="button" class="tab-btn" onclick="filterTech('web', this)">Web &amp; Cloud</button>
-</div>
-<div class="stack-grid">
-<article class="stack-card" data-cat="ai"><span class="tag">LLM &amp; Data Science</span><h3>Hugging Face, Transformers &amp; Colab</h3><p>Treinamento e fine-tuning de modelos de linguagem (LLMs), pipelines RAG e automação inteligente.</p></article>
-<article class="stack-card" data-cat="backend"><span class="tag">Enterprise Java</span><h3>Java, Spring Boot &amp; Microsserviços</h3><p>Arquitetura distribuída com Spring Cloud, Spring Security, JPA/Hibernate e APIs REST de alta vazão.</p></article>
-<article class="stack-card" data-cat="backend"><span class="tag">Ecossistema Microsoft</span><h3>.NET Core, C# &amp; Entity Framework</h3><p>Uso avançado do framework com Entity Framework Core, LINQ, Clean Architecture e containers.</p></article>
-<article class="stack-card" data-cat="erp"><span class="tag">ERP Global</span><h3>SAP ABAP, HANA &amp; Fiori</h3><p>Customização de módulos, integrações RFC/BAPI, OData e otimização de performance.</p></article>
-<article class="stack-card" data-cat="erp"><span class="tag">ERP Nacional</span><h3>TOTVS Protheus &amp; ADVPL</h3><p>Desenvolvimento ADVPL/TL++, Pontos de Entrada, WebServices REST e migração de versões.</p></article>
-<article class="stack-card" data-cat="web"><span class="tag">Modern Web &amp; Cloud</span><h3>React, Node.js, SQL &amp; Cloud</h3><p>Frontends reativos, bancos Oracle/SQL Server/PostgreSQL e infraestrutura AWS, Azure e Docker.</p></article>
-</div>
-</section>
+    <!-- Quadro Técnico de Tecnologias -->
+    <section id="tecnologias" class="section">
+      <div class="sec-head">
+        <span class="kicker">ENGENHARIA &amp; ARQUITETURA</span>
+        <h2>Stack Tecnológica &amp; Especialidades</h2>
+        <p class="sec-sub">Utilizamos ecossistemas consolidados e arquiteturas modernas para entregar alta disponibilidade, segurança e escalabilidade.</p>
+      </div>
+
+      <!-- Abas de Filtro -->
+      <div class="tech-tabs" role="tablist">
+        <button type="button" class="tab-btn active" onclick="filterTech('all', this)">Todas</button>
+        <button type="button" class="tab-btn" onclick="filterTech('ai', this)">IA &amp; LLMs</button>
+        <button type="button" class="tab-btn" onclick="filterTech('backend', this)">Java &amp; .NET</button>
+        <button type="button" class="tab-btn" onclick="filterTech('erp', this)">SAP &amp; TOTVS</button>
+        <button type="button" class="tab-btn" onclick="filterTech('web', this)">Web, Cloud &amp; Dados</button>
+      </div>
+
+      <!-- Grid de Detalhes Técnicos -->
+      <div class="stack-grid" id="stack-grid">
+        <!-- LLM & IA (com os dados do site original + detalhes técnicos) -->
+        <article class="stack-card" data-cat="ai">
+          <div class="stack-top">
+            <span class="stack-badge purple">IA &amp; LLMs</span>
+            <span class="stack-ver">Hugging Face • Transformers</span>
+          </div>
+          <h3>Modelos LLM &amp; Inteligência Artificial</h3>
+          <p>Criação, fine-tuning e treinamento de Large Language Models (LLMs) e modelos preditivos utilizando <strong>Hugging Face, Transformers, PyTorch e Google Colab</strong>, com pipelines RAG para bases corporativas.</p>
+          <ul class="tech-specs">
+            <li>Fine-tuning &amp; Embeddings</li>
+            <li>Pipelines RAG</li>
+            <li>Google Colab &amp; Python</li>
+          </ul>
+        </article>
+
+        <!-- Java -->
+        <article class="stack-card" data-cat="backend">
+          <div class="stack-top">
+            <span class="stack-badge cyan">Enterprise Backend</span>
+            <span class="stack-ver">Java 17/21 LTS</span>
+          </div>
+          <h3>Ecossistema Java &amp; Microsserviços</h3>
+          <p>Desenvolvimento distribuído baseado em <strong>microsserviços</strong> utilizando <strong>Spring Boot, Spring Cloud, Spring Security e Hibernate/JPA</strong>, com comunicação assíncrona via mensageria e APIs RESTful de alta vazão.</p>
+          <ul class="tech-specs">
+            <li>Spring Boot / Cloud</li>
+            <li>Arquitetura Microsserviços</li>
+            <li>Kafka / RabbitMQ</li>
+          </ul>
+        </article>
+
+        <!-- .NET -->
+        <article class="stack-card" data-cat="backend">
+          <div class="stack-top">
+            <span class="stack-badge blue">Microsoft Stack</span>
+            <span class="stack-ver">.NET 8 / C#</span>
+          </div>
+          <h3>Plataforma .NET &amp; C# Avançado</h3>
+          <p>Aplicações corporativas de alta performance explorando os recursos mais avançados do ecossistema: <strong>ASP.NET Core, Entity Framework Core, LINQ, Clean Architecture</strong> e microsserviços containerizados.</p>
+          <ul class="tech-specs">
+            <li>Entity Framework Core</li>
+            <li>ASP.NET Core Web API</li>
+            <li>Clean Architecture</li>
+          </ul>
+        </article>
+
+        <!-- SAP -->
+        <article class="stack-card" data-cat="erp">
+          <div class="stack-top">
+            <span class="stack-badge amber">ERP Global</span>
+            <span class="stack-ver">S/4HANA • ECC</span>
+          </div>
+          <h3>SAP ABAP &amp; Integrações</h3>
+          <p>Customização avançada de módulos, desenvolvimento <strong>ABAP, SAP Fiori/UI5, RFCs, BAPIs e OData</strong> para integração nativa entre o núcleo ERP e sistemas satélites.</p>
+          <ul class="tech-specs">
+            <li>ABAP / CDS Views</li>
+            <li>APIs OData &amp; BAPI</li>
+            <li>Migração &amp; Performance</li>
+          </ul>
+        </article>
+
+        <!-- TOTVS -->
+        <article class="stack-card" data-cat="erp">
+          <div class="stack-top">
+            <span class="stack-badge emerald">ERP Nacional</span>
+            <span class="stack-ver">Protheus • Fluig</span>
+          </div>
+          <h3>TOTVS Protheus &amp; ADVPL</h3>
+          <p>Implantação, virada de versão e customizações em <strong>ADVPL, TL++, Pontos de Entrada, WebServices REST</strong> e automação de processos corporativos integrados ao ERP.</p>
+          <ul class="tech-specs">
+            <li>ADVPL &amp; TL++</li>
+            <li>Integração REST</li>
+            <li>Customização de Módulos</li>
+          </ul>
+        </article>
+
+        <!-- Web, Cloud & Bancos -->
+        <article class="stack-card" data-cat="web">
+          <div class="stack-top">
+            <span class="stack-badge pink">Full-Stack &amp; Cloud</span>
+            <span class="stack-ver">Modern Web &amp; SQL</span>
+          </div>
+          <h3>Frontend Moderno, Dados &amp; Cloud</h3>
+          <p>Interfaces reativas com <strong>React, TypeScript e Node.js</strong>, sustentadas por bancos relacionais/NoSQL (<strong>SQL Server, Oracle, PostgreSQL</strong>) e deploy em <strong>AWS, Azure e Docker</strong>.</p>
+          <ul class="tech-specs">
+            <li>React / Node.js</li>
+            <li>Oracle / SQL / Postgres</li>
+            <li>Docker, AWS &amp; Azure</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+
 
 <section id="contato" class="section contact-strip">
   <div>
