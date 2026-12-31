@@ -440,7 +440,9 @@ body{background-color:var(--bg);background-image:linear-gradient(rgba(16,185,129
   border-radius: 16px;
   margin-bottom: 16px;
 }
-
+.workspace-tabs {
+  scroll-margin-top: 95px;
+}
 .ws-tab {
   flex: 1;
   min-width: 160px;
