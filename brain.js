@@ -94,14 +94,24 @@ const SOFTBLESS_BRAIN = {
       reply: 'Olá! Que alegria ter você aqui na <strong>SoftBless Tecnologia</strong>! 😊 Como posso deixar seu dia mais produtivo hoje?'
     },
     {
-      id: 'tudo_bem',
+      id: 'bot_tudo_bem',
       keywords: [
-        'tudo bem', 'tudo certo', 'aqui tudo certo', 'voce esta bem', 'esta bem',
-        'como vai', 'como voce esta', 'beleza', 'joia'
+        'tudo bem', 'voce esta bem', 'esta bem', 'como vai',
+        'como voce esta', 'beleza', 'joia'
       ],
-      reply: '❄️ Estou muito bem, obrigado por perguntar! Aqui no meu datacenter no Brasil a temperatura está perfeitamente climatizada a <strong>19°C</strong>, com todos os servidores operando a 100% de performance para atender você e a sua empresa.<br><br>E com você, tudo ótimo por aí? Como posso te ajudar hoje?'
+      reply: '❄️ Estou muito bem, obrigado por perguntar! Aqui no meu datacenter no Brasil a temperatura está perfeitamente climatizada a <strong>19°C</strong>, com todos os servidores operando a 100% de performance.<br><br>E com você, tudo ótimo por aí? Como posso te ajudar hoje?'
     },
-
+    {
+      id: 'usuario_tudo_bem',
+      keywords: [
+        'aqui esta tudo bem', 'aqui esta tudo certo', 'aqui tudo bem', 'aqui tudo certo',
+        'aqui comigo esta tudo bem', 'aqui comigo esta tudo certo', 'comigo esta tudo bem',
+        'comigo esta tudo certo', 'comigo tudo bem', 'comigo tudo certo',
+        'tudo certo por aqui', 'tudo bem por aqui', 'por aqui tudo certo',
+        'por aqui tudo bem', 'estou bem', 'estou otimo', 'estou otima', 'tudo otimo'
+      ],
+      reply: '😊 Que bom que está tudo bem com você! Fico muito feliz em saber disso. Em que posso ajudar você e sua empresa hoje?'
+    },
     {
       id: 'tchau',
       keywords: ['tchau', 'ate logo', 'ate mais', 'fui', 'encerrar', 'bom descanso'],

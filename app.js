@@ -169,7 +169,7 @@ function findBestResponse(rawQuery) {
     let score = 0;
     for (const kw of intent.keywords) {
       if (kw.includes(' ') && clean.includes(kw)) {
-        score += 4;
+        score += 4 + kw.split(' ').length;
       } else if (words.includes(kw)) {
         score += 3;
       } else if (words.some(w => isFuzzyMatch(w, kw))) {
