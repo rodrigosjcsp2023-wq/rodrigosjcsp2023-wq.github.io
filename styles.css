@@ -642,3 +642,19 @@ body.light-theme .bubble.user {
 body.light-theme .term-drawer {
   background: #070d17;
 }
+
+/* Correção de contraste para o Modo Claro na Stack Tecnológica */
+body.light-mode .stack-card p strong,
+body.light .stack-card p strong,
+[data-theme="light"] .stack-card p strong {
+  color: #0f172a !important; /* Azul-ardósia bem escuro para leitura nítida */
+  font-weight: 700;
+}
+
+/* Ajuste nas badges superiores dos cards no Modo Claro (opcional, melhora o contraste) */
+body.light-mode .stack-badge,
+body.light .stack-badge,
+[data-theme="light"] .stack-badge {
+  filter: brightness(0.65) contrast(1.2);
+}
+
